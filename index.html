@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="임베디드 시스템을 공부하며 미니 LP와 가상 서버를 통해 배운 것을 기록합니다.">
+  <meta name="color-scheme" content="dark">
+  <title>만들어 보고, 작동을 확인합니다</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #111513;
+      --panel: #1b211e;
+      --ink: #f4f4e9;
+      --muted: #bac6bd;
+      --accent: #dcfa8a;
+      --line: #424f46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    .header-row { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .mark { width: 15px; height: 15px; border: 1px solid var(--accent); border-radius: 50%; box-shadow: inset 0 0 0 4px var(--bg); background: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: .9375rem; color: var(--muted); }
+    .hero { padding-block: 19px 20px; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 42px; align-items: center; }
+    .eyebrow, .kicker { font-size: .875rem; color: var(--accent); font-weight: 700; margin: 0; }
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.16; letter-spacing: -.055em; margin: 5px 0 12px; }
+    .intro { color: var(--muted); max-width: 635px; margin: 0; }
+    .record-display { min-height: 126px; display: flex; justify-content: center; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; position: relative; isolation: isolate; overflow: hidden; }
+    .record-display::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 21px, #324036 22px 23px), repeating-linear-gradient(0deg, transparent 0 21px, #324036 22px 23px); z-index: -1; }
+    .record { height: 99px; width: 99px; border: 1px solid #a3b774; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, #1b211e 0 5px, #687950 6px 7px); transform: rotate(-12deg); }
+    .record::after { content: ""; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, var(--bg) 0 3px, var(--accent) 4px); }
+    .section-head { border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 8px; }
+    h2 { font-size: 1.45rem; letter-spacing: -.035em; margin: 0; }
+    h3 { font-size: 1.18rem; letter-spacing: -.025em; margin: 3px 0 9px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    article { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px; }
+    dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 11px; font-size: .9375rem; }
+    dt { font-weight: 700; color: var(--ink); align-self: start; }
+    dd { margin: 0; color: var(--muted); }
+    .evidence-section { margin-top: 15px; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+    summary { color: var(--ink); padding: 9px 13px; font-weight: 700; cursor: pointer; font-size: .9375rem; }
+    summary::marker { color: var(--accent); }
+    summary:hover { color: var(--accent); }
+    details p { padding: 0 13px 12px; margin: 0; font-size: .9375rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr) 180px; gap: 22px; }
+      .grid, .evidence-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 36px); }
+      .header-row { align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; padding-block: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding-block: 23px; }
+      .record-display { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>작업 기록</div>
+      <nav aria-label="페이지 메뉴">
+        <a href="#intro">소개</a>
+        <a href="#activities">활동</a>
+        <a href="#evidence">근거</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">자기소개 · 임베디드 시스템</p>
+        <h1 id="intro-title">만들어 보고,<br>작동을 확인합니다.</h1>
+        <p class="intro">하드웨어와 소프트웨어가 만나는 곳이 재미있습니다. 음악을 손으로 고르는 미니 LP를 구상하고, 가상 서버에서는 설정을 바꿀 때 실제 동작이 어떻게 달라지는지 확인해 왔습니다.</p>
+      </div>
+      <div class="record-display" aria-hidden="true"><div class="record"></div></div>
+    </section>
+    <section id="activities" aria-labelledby="activities-title">
+      <div class="section-head"><h2 id="activities-title">활동</h2></div>
+      <div class="grid">
+        <article>
+          <p class="kicker">기구 설계</p>
+          <h3>아이디어를 치수로 옮깁니다</h3>
+          <dl>
+            <dt>상황</dt><dd>음악을 고르는 경험을 작은 LP로 만들고 싶었습니다.</dd>
+            <dt>행동</dt><dd>기존 플레이어와 원판을 실측하고 버튼과 포트가 들어갈 자리를 정리했습니다.</dd>
+            <dt>결과</dt><dd>원판 지름 52.1&nbsp;mm를 기준으로 케이스 치수와 배치 조건을 정리했습니다.</dd>
+          </dl>
+        </article>
+        <article>
+          <p class="kicker">시연용 웹</p>
+          <h3>눌러 볼 수 있는 시안을 만듭니다</h3>
+          <dl>
+            <dt>상황</dt><dd>말로만 설명하면 미니 LP를 고르는 감각을 전하기 어려웠습니다.</dd>
+            <dt>행동</dt><dd>브라우저에서 LP를 고르는 시안을 시험하고 회전 속도를 조정했습니다.</dd>
+            <dt>결과</dt><dd>한 바퀴에 2.5초 걸리던 회전 시간을 4초로 조정한 시안을 만들었습니다.</dd>
+          </dl>
+        </article>
+        <article>
+          <p class="kicker">리눅스 실습</p>
+          <h3>설정 뒤에는 상태를 확인합니다</h3>
+          <dl>
+            <dt>상황</dt><dd>가상 서버에서 웹 컨테이너의 일시 정지 동작이 궁금했습니다.</dd>
+            <dt>행동</dt><dd>컨테이너를 일시 정지하고 다시 실행한 뒤 두 상태를 각각 조회했습니다.</dd>
+            <dt>결과</dt><dd>목록에 표시된 <code>Paused</code>가 재개 후 사라지는 것을 확인했습니다.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+    <section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-head"><h2 id="evidence-title">근거</h2></div>
+      <div class="evidence-grid">
+        <details>
+          <summary>LP 실측 기록</summary>
+          <p>원판 지름 52.1&nbsp;mm. 플레이어 본체는 가로 110.8&nbsp;mm × 세로 131.2&nbsp;mm × 높이 55.9&nbsp;mm로 기록했습니다.</p>
+        </details>
+        <details>
+          <summary>회전 속도 변경 기록</summary>
+          <p>시연용 웹에서 한 바퀴 회전 시간을 2.5초, 3.2초, 4.0초 순으로 바꿔 비교했습니다.</p>
+        </details>
+        <details>
+          <summary>컨테이너 상태 기록</summary>
+          <p>상태 표시 일부를 옮겼습니다. 일시 정지 직후에는 <code>Up 17 seconds (Paused)</code>, 재개 후에는 <code>Up 48 minutes</code>였습니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
