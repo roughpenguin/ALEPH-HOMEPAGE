@@ -141,6 +141,14 @@
         </details>
       </div>
     </section>
-  </main>
+  <section id="private" aria-labelledby="private-title" style="margin:24px 0;padding:22px;border:2px solid var(--line);border-radius:16px;background:var(--panel)">
+<p style="color:var(--accent)">PASSKEY · 비공개 영역</p><h2 id="private-title">나만의 작업 노트</h2>
+<p>공개 소개는 누구나 읽을 수 있습니다. 아래 가상의 작업 노트는 패스키로 인증한 계정에서만 열립니다.</p>
+<div id="signed-out"><label for="alias">가상 별칭(영문·숫자·_·-)</label><input id="alias" autocomplete="username webauthn" maxlength="32" placeholder="demo-alias"><label for="key-name">패스키 이름</label><input id="key-name" maxlength="60" placeholder="예: 노트북 키"><button id="register">새 계정 및 패스키 등록</button><button id="login">패스키 로그인</button></div>
+<div id="signed-in" hidden><p id="account"></p><button id="logout">로그아웃</button><button id="load">비공개 자료 조회</button><div id="notes"></div><h3>등록된 패스키</h3><p>두 개 이상의 독립적인 인증기를 등록하세요. 마지막 키 삭제는 막습니다. 모든 키를 잃어버리면 계정을 복구할 수 없습니다.</p><label for="extra-name">추가 키 이름</label><input id="extra-name" maxlength="60" placeholder="예: 보안 키"><button id="add">추가 패스키 등록</button><div id="keys"></div></div>
+<p id="passkey-status" role="status" aria-live="polite">잠김 · 인증 후 자료가 표시됩니다.</p><p>실제 개인정보를 입력하지 마세요. 비밀번호를 사용하지 않습니다. 등록 취소 시 키는 저장되지 않습니다.</p>
+<style>#private input{display:block;margin:6px 0 12px;padding:12px;width:min(100%,360px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}#private button{padding:10px 16px;margin:4px 8px 8px 0;background:var(--accent);color:var(--bg);border:0;border-radius:8px;font:inherit;cursor:pointer}#private button:focus-visible,#private input:focus-visible{outline:3px solid #fff;outline-offset:3px}#private article{padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:8px}#private [hidden]{display:none!important}#private code{overflow-wrap:anywhere}</style>
+</section><script type="module" src="/passkey.js"></script>
+</main>
 </body>
 </html>

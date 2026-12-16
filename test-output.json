@@ -1,0 +1,229 @@
+[
+  {
+    "path": "private",
+    "status": 401,
+    "response": "로그인 필요",
+    "count": 0
+  },
+  {
+    "path": "register/options",
+    "status": 200,
+    "response": "OK",
+    "challenge": "E0-weTQARtGMFd9kc1WNvuEEe7djCCWn3rHVTEdmV4Y"
+  },
+  {
+    "path": "register/verify",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "registrationBodyFields": [
+      "id",
+      "rawId",
+      "type",
+      "response",
+      "clientExtensionResults"
+    ],
+    "responseFields": [
+      "clientDataJSON",
+      "attestationObject",
+      "transports"
+    ],
+    "authenticator": "software P-256 WebAuthn test authenticator; no private key transmitted"
+  },
+  {
+    "path": "register/options",
+    "status": 200,
+    "response": "OK",
+    "challenge": "sD3LPRhq60PIzt5VCQ_dG6ZVdp4U1CrN0pMOHrvTS3s"
+  },
+  {
+    "path": "register/verify",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "registrationBodyFields": [
+      "id",
+      "rawId",
+      "type",
+      "response",
+      "clientExtensionResults"
+    ],
+    "responseFields": [
+      "clientDataJSON",
+      "attestationObject",
+      "transports"
+    ],
+    "authenticator": "software P-256 WebAuthn test authenticator; no private key transmitted"
+  },
+  {
+    "path": "keys",
+    "status": 200,
+    "response": "OK",
+    "keys": [
+      {
+        "name": "A primary",
+        "public_key": "pQECAyYgASFYIDTVW03xW57bkL6It1PQ8T5TmxpzVjsxWXNzQmgdA6hzIlggwxWjdGNCCdZRDwG_LDHcGE_277ko54qawYJ9NH6hZIY",
+        "created": 1797402579756
+      },
+      {
+        "name": "A backup",
+        "public_key": "pQECAyYgASFYIPliVjDVBYpH-eK2gss2odXQ-d1NvbvWQiqlp-NCa3WgIlggkqeGnT2EcOTXwvn_JV_9wdWUdYGCffXcCEERDq9n75g",
+        "created": 1797402579760
+      }
+    ]
+  },
+  {
+    "path": "me",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "path": "private",
+    "status": 200,
+    "response": "OK",
+    "count": 3
+  },
+  {
+    "path": "register/options",
+    "status": 200,
+    "response": "OK",
+    "challenge": "XBx7nXa6p0eLUHh6EL3s9XIjsYOJbvpN8udCcHFJRak"
+  },
+  {
+    "path": "register/verify",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "registrationBodyFields": [
+      "id",
+      "rawId",
+      "type",
+      "response",
+      "clientExtensionResults"
+    ],
+    "responseFields": [
+      "clientDataJSON",
+      "attestationObject",
+      "transports"
+    ],
+    "authenticator": "software P-256 WebAuthn test authenticator; no private key transmitted"
+  },
+  {
+    "path": "me",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "path": "private",
+    "status": 200,
+    "response": "OK",
+    "count": 3
+  },
+  {
+    "path": "private?owner=jP_jUfRLqMI2dbMkbBZP9YIEdFAEqtjICytJnL4UCy0",
+    "status": 403,
+    "response": "다른 계정 자료 접근 거부"
+  },
+  {
+    "path": "private?owner=3Hef1DDbr5NkDnYj4GFFAi_9ixXmfV0U2ErFI0ZSaQE",
+    "status": 403,
+    "response": "다른 계정 자료 접근 거부"
+  },
+  {
+    "path": "private",
+    "status": 200,
+    "response": "OK",
+    "count": 3
+  },
+  {
+    "path": "private",
+    "status": 200,
+    "response": "OK",
+    "count": 3
+  },
+  {
+    "path": "key/delete",
+    "status": 403,
+    "response": "다른 키이거나 마지막 키입니다. 마지막 키를 분실하면 복구할 수 없습니다."
+  },
+  {
+    "path": "key/delete",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "path": "keys",
+    "status": 200,
+    "response": "OK",
+    "keys": [
+      {
+        "name": "A backup",
+        "public_key": "pQECAyYgASFYIPliVjDVBYpH-eK2gss2odXQ-d1NvbvWQiqlp-NCa3WgIlggkqeGnT2EcOTXwvn_JV_9wdWUdYGCffXcCEERDq9n75g",
+        "created": 1797402579760
+      }
+    ]
+  },
+  {
+    "path": "logout",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "path": "private",
+    "status": 401,
+    "response": "로그인 필요",
+    "count": 0
+  },
+  {
+    "path": "login/options",
+    "status": 200,
+    "response": "OK",
+    "challenge": "VW3SSdEdzy5GNdokJcIdWmwlSMJSbblLx-4MNEV1Z-w"
+  },
+  {
+    "path": "login/verify",
+    "status": 403,
+    "response": "등록되지 않았거나 삭제된 키"
+  },
+  {
+    "path": "login/options",
+    "status": 200,
+    "response": "OK",
+    "challenge": "ZHXGolM9lUCbQhdlkY7QnGmmkh6er7PiwWGLhy-E5rU"
+  },
+  {
+    "path": "login/verify",
+    "status": 401,
+    "response": "서명 검증 실패"
+  },
+  {
+    "path": "login/options",
+    "status": 200,
+    "response": "OK",
+    "challenge": "LNAtyKC0F7JFvvf7k2sqIYCUqa1IeeoXUNh0hxMMK5I"
+  },
+  {
+    "path": "login/verify",
+    "status": 200,
+    "response": "OK"
+  },
+  {
+    "path": "private",
+    "status": 200,
+    "response": "OK",
+    "count": 3
+  },
+  {
+    "path": "login/verify",
+    "status": 400,
+    "response": "사용된 챌린지 또는 만료된 챌린지"
+  },
+  {
+    "path": "key/delete",
+    "status": 403,
+    "response": "다른 키이거나 마지막 키입니다. 마지막 키를 분실하면 복구할 수 없습니다."
+  }
+]
